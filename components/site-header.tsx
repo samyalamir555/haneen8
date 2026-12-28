@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useI18n } from '@/components/language-provider'
-import { HangingLamp } from '@/components/hanging-lamp'
+import { ThemeToggle } from '@/components/theme-toggle'
 
 const navItems = [
   { id: 'top', href: '#top', key: 'home' },
@@ -140,7 +140,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <HangingLamp />
+            <ThemeToggle />
             <a
               href="#contact"
               onClick={() => setMenuOpen(false)}

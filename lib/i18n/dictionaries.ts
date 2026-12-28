@@ -14,7 +14,7 @@ export type Dictionary = {
     openMenu: string
     closeMenu: string
   }
-  header: { hire: string; toDay: string; toNight: string }
+  header: { hire: string; toLight: string; toDark: string }
   hero: {
     sideLabel: string
     srTitle: string
@@ -104,8 +104,8 @@ const en: Dictionary = {
   },
   header: {
     hire: 'Hire me',
-    toDay: 'Turn on the lamp',
-    toNight: 'Turn off the lamp',
+    toLight: 'Switch to light theme',
+    toDark: 'Switch to dark theme',
   },
   hero: {
     sideLabel: 'CREATIVE PORTFOLIO — 2026',

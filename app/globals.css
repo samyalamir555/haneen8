@@ -9,8 +9,8 @@
 }
 
 /*
- * Registered as <color> so that flipping the lamp eases the whole palette
- * from the night indigo into the lamp-lit room instead of snapping.
+ * Registered as <color> so that switching themes eases the whole palette
+ * between the night indigo and the pale lavender room instead of snapping.
  */
 @property --background { syntax: '<color>'; inherits: true; initial-value: #05030c; }
 @property --foreground { syntax: '<color>'; inherits: true; initial-value: #f1ecff; }
@@ -92,7 +92,7 @@
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Lamp on: the room lifts into pale lavender light with the same indigo ink. */
+/* Light theme: the room lifts into pale lavender light with the same indigo ink. */
 :root[data-theme='light'] {
   color-scheme: light;
   --background: #f4efff;
@@ -430,156 +430,6 @@
     background-image: linear-gradient(180deg, #ffffff 0%, #dcd0ff 26%, #b9a3ff 52%, #916cf5 76%, #6a37d9 100%);
   }
 
-  /* Pendant lamp hanging from the top of the page: braided cord, brass holder, glass bulb. */
-  .lamp-button {
-    display: block;
-    width: 100%;
-    cursor: pointer;
-    outline: none;
-    pointer-events: auto;
-  }
-
-  .lamp-button:focus-visible {
-    outline: 2px solid var(--aqua);
-    outline-offset: 6px;
-    border-radius: 9999px;
-  }
-
-  .lamp-svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    overflow: visible;
-  }
-
-  .lamp-swing {
-    transform-origin: 120px 0;
-  }
-
-  .lamp-swing.is-swinging {
-    animation: lamp-swing 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .lamp-bloom,
-  .lamp-core,
-  .lamp-socket-light {
-    opacity: 0;
-    transition: opacity 0.55s ease;
-  }
-
-  .lamp-glass {
-    transition: opacity 0.55s ease;
-  }
-
-  .lamp-rim {
-    fill: none;
-    stroke: rgba(200, 226, 255, 0.34);
-    transition: stroke 0.5s ease;
-  }
-
-  .lamp-filament {
-    fill: none;
-    stroke: rgba(206, 224, 245, 0.45);
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    transition:
-      stroke 0.4s ease,
-      filter 0.4s ease;
-  }
-
-  .lamp-button:hover .lamp-rim {
-    stroke: rgba(160, 226, 255, 0.75);
-  }
-
-  .lamp[data-lit='true'] .lamp-core,
-  .lamp[data-lit='true'] .lamp-bloom,
-  .lamp[data-lit='true'] .lamp-socket-light {
-    opacity: 1;
-  }
-
-  .lamp[data-lit='true'] .lamp-glass {
-    opacity: 0.3;
-  }
-
-  .lamp[data-lit='true'] .lamp-rim {
-    stroke: rgba(255, 226, 170, 0.75);
-  }
-
-  .lamp[data-lit='true'] .lamp-filament {
-    stroke: #fff8dd;
-    filter: drop-shadow(0 0 3px #fff3c4);
-  }
-
-  .lamp-halo {
-    position: absolute;
-    left: 50%;
-    top: 66%;
-    width: 210%;
-    aspect-ratio: 1;
-    transform: translate(-50%, -50%) scale(0.35);
-    border-radius: 9999px;
-    background: radial-gradient(
-      circle,
-      rgba(255, 214, 130, 0.55) 0%,
-      rgba(255, 178, 60, 0.26) 40%,
-      rgba(255, 178, 60, 0) 70%
-    );
-    filter: blur(2px);
-    opacity: 0;
-    transition:
-      opacity 0.5s ease,
-      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
-  }
-
-  .lamp[data-lit='true'] .lamp-halo {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-    animation: lamp-breathe 4.2s ease-in-out 0.7s infinite alternate;
-  }
-
-  .lamp-beam {
-    position: absolute;
-    left: 50%;
-    top: 70%;
-    width: 250%;
-    aspect-ratio: 0.95;
-    transform: translateX(-50%) scaleY(0.35);
-    transform-origin: 50% 0;
-    clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%);
-    background: linear-gradient(
-      180deg,
-      rgba(255, 226, 150, 0.42) 0%,
-      rgba(255, 196, 80, 0.16) 45%,
-      rgba(255, 196, 80, 0) 100%
-    );
-    filter: blur(7px);
-    opacity: 0;
-    transition:
-      opacity 0.55s ease,
-      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
-  }
-
-  .lamp[data-lit='true'] .lamp-beam {
-    opacity: 1;
-    transform: translateX(-50%) scaleY(1);
-  }
-
-  .lamp-flash {
-    position: fixed;
-    inset: 0;
-    z-index: 80;
-    pointer-events: none;
-    background: radial-gradient(
-      circle 40vmax at var(--lamp-x, 50%) var(--lamp-y, 10%),
-      rgba(255, 246, 214, 0.95) 0%,
-      rgba(255, 208, 110, 0.55) 26%,
-      rgba(255, 190, 80, 0) 62%
-    );
-    animation: lamp-flash 900ms ease-out forwards;
-  }
-
 }
 
 @layer utilities {
@@ -718,50 +568,6 @@
   }
 }
 
-@keyframes lamp-swing {
-  0% {
-    transform: rotate(0deg);
-  }
-  18% {
-    transform: rotate(9deg);
-  }
-  42% {
-    transform: rotate(-7deg);
-  }
-  64% {
-    transform: rotate(4deg);
-  }
-  82% {
-    transform: rotate(-2deg);
-  }
-  100% {
-    transform: rotate(0deg);
-  }
-}
-
-@keyframes lamp-breathe {
-  from {
-    scale: 1;
-    opacity: 0.92;
-  }
-  to {
-    scale: 1.08;
-    opacity: 1;
-  }
-}
-
-@keyframes lamp-flash {
-  0% {
-    opacity: 0;
-  }
-  14% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -787,20 +593,6 @@
     opacity: 1;
     transform: none;
     transition: none;
-  }
-
-  .lamp-swing.is-swinging,
-  .lamp[data-lit='true'] .lamp-halo {
-    animation: none !important;
-  }
-
-  .lamp-flash {
-    display: none;
-  }
-
-  .lamp-halo,
-  .lamp-beam {
-    transition: opacity 0.2s linear;
   }
 
   .shape-reveal,
