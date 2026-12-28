@@ -52,7 +52,7 @@ export function Contact() {
             <a
               href={CV_PATH}
               download
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-aqua px-8 py-4 text-xs font-extrabold uppercase tracking-[0.24em] text-background shadow-[0_18px_50px_-16px_var(--accent-glow)] transition-colors hover:bg-foreground sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-aqua px-8 py-4 text-xs font-extrabold uppercase tracking-[0.24em] text-background shadow-[0_18px_50px_-16px_rgba(99,228,255,0.7)] transition-colors hover:bg-foreground sm:w-auto"
             >
               <Download className="size-4" aria-hidden="true" />
               <span>{copy.downloadCv}</span>
@@ -61,7 +61,7 @@ export function Contact() {
               href={`https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-aqua px-8 py-4 text-xs font-extrabold uppercase tracking-[0.24em] text-background shadow-[0_18px_50px_-16px_var(--accent-glow)] transition-colors hover:bg-foreground sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-aqua px-8 py-4 text-xs font-extrabold uppercase tracking-[0.24em] text-background shadow-[0_18px_50px_-16px_rgba(99,228,255,0.7)] transition-colors hover:bg-foreground sm:w-auto"
             >
               <Mail className="size-4" aria-hidden="true" />
               <span>{copy.email}</span>
@@ -79,7 +79,7 @@ export function Contact() {
         </Reveal>
       </div>
 
-      <footer className="site-footer border-t border-border">
+      <footer className="border-t border-border bg-[linear-gradient(100deg,#140c2e_0%,#120b2b_55%,#0e1430_100%)] shadow-[0_-1px_50px_-18px_rgba(99,228,255,0.3)]">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2.5 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-foreground/65 sm:flex-row md:px-8">
           <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             <p className="flex items-center gap-2 text-foreground">

@@ -22,7 +22,7 @@ export function WorkCard({
   return (
     <article
       className={cn(
-        'work-card group relative isolate h-full overflow-hidden rounded-2xl border border-border bg-surface',
+        'group relative isolate h-full overflow-hidden rounded-2xl border border-border bg-surface',
         className,
       )}
     >

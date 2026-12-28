@@ -31,9 +31,9 @@ export function HeroLockup({ lines, rtl = false }: { lines: [string, string]; rt
           x2="260"
           y2="415"
         >
-          <stop offset="0" stopColor="#cbb0ff" className="lockup-violet-top" />
-          <stop offset="0.45" stopColor="#a480ff" className="lockup-violet-mid" />
-          <stop offset="1" stopColor="#7d47f5" className="lockup-violet-end" />
+          <stop offset="0" stopColor="#cbb0ff" />
+          <stop offset="0.45" stopColor="#a480ff" />
+          <stop offset="1" stopColor="#7d47f5" />
         </linearGradient>
         <linearGradient
           id="lockup-blue"
@@ -78,10 +78,7 @@ export function HeroLockup({ lines, rtl = false }: { lines: [string, string]; rt
         </g>
       </g>
 
-      <g
-        fill="url(#lockup-pearl)"
-        className="lockup-pearl drop-shadow-[0_0_14px_rgba(201,168,255,0.35)]"
-      >
+      <g fill="url(#lockup-pearl)" className="drop-shadow-[0_0_14px_rgba(201,168,255,0.35)]">
         <g className="lockup-in" data-lockup="right" style={lockupDelay(860)}>
           <text
             className="font-sans"
@@ -112,7 +109,7 @@ export function HeroLockup({ lines, rtl = false }: { lines: [string, string]; rt
         </g>
       </g>
 
-      <g fill="#f5f0ff" className="lockup-caps drop-shadow-[0_0_9px_rgba(201,168,255,0.3)]">
+      <g fill="#f5f0ff" className="drop-shadow-[0_0_9px_rgba(201,168,255,0.3)]">
         <g className="lockup-in" data-lockup="up" style={lockupDelay(1700)}>
           <text
             className="font-sans"
@@ -139,7 +136,7 @@ export function HeroLockup({ lines, rtl = false }: { lines: [string, string]; rt
         </g>
       </g>
 
-      <g fill="#e8d9ff" className="lockup-year drop-shadow-[0_0_10px_rgba(201,168,255,0.32)]">
+      <g fill="#e8d9ff" className="drop-shadow-[0_0_10px_rgba(201,168,255,0.32)]">
         <g className="lockup-in" data-lockup="right" style={lockupDelay(2500)}>
           <text
             className="font-sans"
