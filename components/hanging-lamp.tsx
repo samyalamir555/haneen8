@@ -52,9 +52,9 @@ export function HangingLamp() {
     <div
       id="hero-lamp"
       data-lit={lit}
-      className="lamp pointer-events-none absolute inset-x-0 top-0 -z-10 flex justify-center"
+      className="lamp pointer-events-none relative h-12 w-[51px] shrink-0 md:w-[58px]"
     >
-      <div className="relative w-[92px] sm:w-[106px] lg:w-[118px]">
+      <div className="lamp-pendant absolute -top-3 left-1/2 w-[51px] -translate-x-1/2 md:-top-5 md:w-[58px]">
         <span aria-hidden="true" className="lamp-halo" />
         <span aria-hidden="true" className="lamp-beam" />
 
