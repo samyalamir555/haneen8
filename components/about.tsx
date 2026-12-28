@@ -41,7 +41,7 @@ export function About() {
       id="about"
       className="relative isolate scroll-mt-24 overflow-hidden py-24 md:py-32"
     >
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] lg:items-center lg:gap-14">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] lg:items-start lg:gap-14">
         <Reveal from="left" className="mx-auto w-full max-w-md lg:mx-0 lg:max-w-none">
           <figure className="relative isolate">
             <div
@@ -71,7 +71,7 @@ export function About() {
           </figure>
         </Reveal>
 
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-6 lg:pt-4">
           <Reveal from="right" className="flex flex-col gap-5">
             <p className="eyebrow">{copy.eyebrow}</p>
             <div className="relative w-fit">
@@ -115,7 +115,7 @@ export function About() {
           </Reveal>
 
           <Reveal from="up" delay={260}>
-            <dl className="grid gap-6 border-t border-border pt-7 sm:grid-cols-2">
+            <dl className="grid gap-6 border-t border-border pt-5 sm:grid-cols-2">
               <div className="flex flex-col gap-2.5">
                 <dt className="text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground">
                   {copy.contactLabel}
