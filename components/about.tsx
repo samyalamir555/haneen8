@@ -41,26 +41,26 @@ export function About() {
       id="about"
       className="relative isolate scroll-mt-24 overflow-hidden py-24 md:py-32"
     >
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-center lg:gap-16">
-        <Reveal from="left" className="mx-auto w-full max-w-sm lg:mx-0">
-          <figure>
-            <div className="relative overflow-hidden rounded-[2rem] border border-aqua/30 bg-aqua/10 shadow-[0_0_90px_-24px_rgba(99,228,255,0.55)]">
-              <img
-                src="/images/portrait.jpg"
-                alt={copy.portraitAlt}
-                width={895}
-                height={1120}
-                className="aspect-[4/5] w-full object-cover object-top"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ultra/50 to-transparent"
-              />
-              <span className="absolute start-4 top-4 rounded-full border border-background/25 bg-background/70 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.24em] text-aqua backdrop-blur">
-                {copy.portraitBadge}
-              </span>
-            </div>
-            <figcaption className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-b border-border pb-4 text-center">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] lg:items-center lg:gap-14">
+        <Reveal from="left" className="mx-auto w-full max-w-md lg:mx-0 lg:max-w-none">
+          <figure className="relative isolate">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-[4%] top-[2%] bottom-[14%] -z-10 rounded-full bg-[radial-gradient(circle_at_50%_36%,rgba(130,83,255,0.58)_0%,rgba(99,228,255,0.2)_46%,transparent_74%)] blur-3xl"
+            />
+            <img
+              src="/images/haneen-cutout.webp"
+              alt={copy.portraitAlt}
+              width={821}
+              height={1139}
+              loading="lazy"
+              decoding="async"
+              className="relative w-full drop-shadow-[0_30px_36px_rgba(2,1,8,0.92)] drop-shadow-[18px_26px_52px_rgba(130,83,255,0.45)]"
+            />
+            <span className="absolute start-0 top-3 rounded-full border border-aqua/30 bg-background/60 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.24em] text-aqua backdrop-blur">
+              {copy.portraitBadge}
+            </span>
+            <figcaption className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-b border-border pb-4 text-center">
               <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-ultra">
                 {copy.nameLatin}
               </span>
