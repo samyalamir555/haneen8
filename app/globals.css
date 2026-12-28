@@ -103,6 +103,11 @@
     display: inline-block;
     isolation: isolate;
     filter: drop-shadow(0 0 42px rgba(99, 228, 255, 0.16));
+    transition: filter 0.45s ease;
+  }
+
+  .extrude:hover {
+    filter: drop-shadow(0 0 58px rgba(99, 228, 255, 0.32));
   }
 
   .extrude::before {

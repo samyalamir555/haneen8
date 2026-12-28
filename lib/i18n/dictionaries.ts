@@ -34,10 +34,10 @@ export type Dictionary = {
     contactLabel: string
     facebookLabel: string
     instagramLabel: string
+    whatsappLabel: string
     portfolioLabel: string
     portfolioValue: string
     portraitAlt: string
-    portraitBadge: string
     nameLatin: string
     nameArabic: string
   }
@@ -127,11 +127,11 @@ const en: Dictionary = {
     contactLabel: 'Contact',
     facebookLabel: 'Haneen El-Sherbeny on Facebook',
     instagramLabel: 'Haneen El-Sherbeny on Instagram',
+    whatsappLabel: 'Haneen El-Sherbeny on WhatsApp',
     portfolioLabel: 'Portfolio',
     portfolioValue: '2022 – Present | Graphic Designer',
     portraitAlt:
-      'Portrait of Haneen El-Sherbeny, senior graphic designer, in a taupe headscarf and pink corduroy shirt against a soft blue backdrop',
-    portraitBadge: 'Portrait — 26',
+      'Portrait of Haneen El-Sherbeny, senior graphic designer, in a taupe headscarf and pink corduroy shirt',
     nameLatin: 'Haneen El-Sherbeny',
     nameArabic: 'حَـنِـيـنْ الشّـربِـيـنِـي',
   },
