@@ -27,6 +27,13 @@ export function About() {
       shape: 'rounded-[14px]',
       glow: 'rgba(221,42,123,0.6)',
     },
+    {
+      label: copy.whatsappLabel,
+      href: SOCIAL_LINKS.whatsapp,
+      src: '/icons/whatsapp.svg',
+      shape: 'rounded-full',
+      glow: 'rgba(37,211,102,0.6)',
+    },
   ]
 
   return (

@@ -14,7 +14,7 @@ export type Dictionary = {
     openMenu: string
     closeMenu: string
   }
-  header: { hire: string }
+  header: { hire: string; toDay: string; toNight: string }
   hero: {
     sideLabel: string
     srTitle: string
@@ -34,6 +34,7 @@ export type Dictionary = {
     contactLabel: string
     facebookLabel: string
     instagramLabel: string
+    whatsappLabel: string
     portfolioLabel: string
     portfolioValue: string
     portraitAlt: string
@@ -101,7 +102,11 @@ const en: Dictionary = {
     openMenu: 'Open navigation menu',
     closeMenu: 'Close navigation menu',
   },
-  header: { hire: 'Hire me' },
+  header: {
+    hire: 'Hire me',
+    toDay: 'Switch to day mode',
+    toNight: 'Switch to night mode',
+  },
   hero: {
     sideLabel: 'CREATIVE PORTFOLIO — 2026',
     srTitle: 'Haneen El-Sherbeny — Portfolio 2026, graphic designer',
@@ -127,6 +132,7 @@ const en: Dictionary = {
     contactLabel: 'Contact',
     facebookLabel: 'Haneen El-Sherbeny on Facebook',
     instagramLabel: 'Haneen El-Sherbeny on Instagram',
+    whatsappLabel: 'Haneen El-Sherbeny on WhatsApp',
     portfolioLabel: 'Portfolio',
     portfolioValue: '2022 – Present | Graphic Designer',
     portraitAlt:

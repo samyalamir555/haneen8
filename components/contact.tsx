@@ -79,7 +79,7 @@ export function Contact() {
         </Reveal>
       </div>
 
-      <footer className="border-t border-border bg-[linear-gradient(100deg,#140c2e_0%,#120b2b_55%,#0e1430_100%)] shadow-[0_-1px_50px_-18px_rgba(99,228,255,0.3)]">
+      <footer className="site-footer border-t border-border">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2.5 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-foreground/65 sm:flex-row md:px-8">
           <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             <p className="flex items-center gap-2 text-foreground">

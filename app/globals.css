@@ -1,6 +1,13 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
+/* Registers --shine so the heading sheen can ease in and out on hover. */
+@property --shine {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 @theme inline {
   --font-sans: var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-anton), var(--font-cairo), sans-serif;
@@ -16,6 +23,7 @@
   --color-ring: var(--aqua);
   --color-aqua: var(--aqua);
   --color-ultra: var(--ultra);
+  --color-lamp: var(--lamp);
   --color-primary: var(--aqua);
   --color-primary-foreground: var(--background);
   --color-secondary: var(--surface-2);
@@ -48,7 +56,23 @@
   --border: rgba(241, 236, 255, 0.12);
   --aqua: #63e4ff;
   --ultra: #8253ff;
+  --lamp: #ffc24a;
   --radius: 1rem;
+}
+
+/* Day mode: paper-lilac backdrop, ink type, deepened brand accents for contrast. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --background: #f5f1ff;
+  --foreground: #140f2c;
+  --surface: #ffffff;
+  --surface-2: #ece5ff;
+  --muted: #ece5ff;
+  --muted-foreground: #5b5482;
+  --border: rgba(20, 15, 44, 0.12);
+  --aqua: #0a6f96;
+  --ultra: #5a2fd6;
+  --lamp: #d98a00;
 }
 
 @layer base {
@@ -103,6 +127,11 @@
     display: inline-block;
     isolation: isolate;
     filter: drop-shadow(0 0 42px rgba(99, 228, 255, 0.16));
+    transition: filter 0.45s ease;
+  }
+
+  .extrude:hover {
+    filter: drop-shadow(0 0 58px rgba(99, 228, 255, 0.36));
   }
 
   .extrude::before {
@@ -113,6 +142,8 @@
     white-space: nowrap;
     color: #1f46b6;
     -webkit-text-fill-color: #1f46b6;
+    transform: translate(calc(var(--ex, 0) * -0.04em), calc(var(--ey, 0) * -0.04em));
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     text-shadow:
       0.012em 0.012em 0 #1e43ae,
       0.024em 0.024em 0 #1d40a6,
@@ -132,9 +163,62 @@
     position: relative;
     display: inline-block;
     color: transparent;
-    background-image: linear-gradient(180deg, #f4feff 0%, #b4f1ff 22%, #66d8ff 46%, #7c86ff 72%, #a965ff 100%);
+    background-image:
+      radial-gradient(
+        circle at calc(50% + var(--ex, 0) * 46%) calc(50% + var(--ey, 0) * 46%),
+        rgba(255, 255, 255, calc(var(--shine, 0) * 0.85)),
+        rgba(255, 255, 255, 0) 46%
+      ),
+      linear-gradient(180deg, #f4feff 0%, #b4f1ff 22%, #66d8ff 46%, #7c86ff 72%, #a965ff 100%);
     -webkit-background-clip: text;
     background-clip: text;
+    transform: translate(calc(var(--ex, 0) * 0.025em), calc(var(--ey, 0) * 0.025em));
+    transition:
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      --shine 0.45s ease;
+  }
+
+  /* Hero lockup follows the pointer: 3D tilt on the stage, spotlight + glint overlays around the artwork. */
+  .lockup-stage {
+    --lk-px: 0;
+    --lk-py: 0;
+    --lk-gx: 50%;
+    --lk-gy: 50%;
+    --lk-glow: 0;
+    position: relative;
+    transform: perspective(1700px) rotateX(calc(var(--lk-py) * 4deg)) rotateY(calc(var(--lk-px) * -6deg));
+    will-change: transform;
+  }
+
+  .lockup-stage::before,
+  .lockup-stage::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    opacity: var(--lk-glow);
+  }
+
+  .lockup-stage::before {
+    inset: -14%;
+    z-index: 0;
+    background: radial-gradient(
+      circle closest-side at var(--lk-gx) var(--lk-gy),
+      rgba(99, 228, 255, 0.3),
+      rgba(130, 83, 255, 0.22) 45%,
+      transparent 100%
+    );
+    filter: blur(6px);
+  }
+
+  .lockup-stage::after {
+    inset: 0;
+    z-index: 20;
+    background: radial-gradient(
+      circle closest-side at var(--lk-gx) var(--lk-gy),
+      rgba(255, 255, 255, 0.34),
+      rgba(255, 255, 255, 0) 100%
+    );
+    mix-blend-mode: soft-light;
   }
 
   .text-outline {
@@ -226,6 +310,129 @@
 
   .bg-spin {
     animation: bg-spin 38s linear infinite;
+  }
+
+  /* Page backdrop, footer and light-locked media cards carry their own palettes per theme. */
+  .page-backdrop {
+    background: radial-gradient(125% 90% at 50% -12%, #2b156b 0%, #0e0724 44%, #05030c 80%);
+    transition: background-color 0.5s ease;
+  }
+
+  .page-backdrop-violet {
+    background: radial-gradient(circle, rgba(130, 83, 255, 0.34), transparent 65%);
+  }
+
+  .page-backdrop-aqua {
+    background: radial-gradient(circle, rgba(99, 228, 255, 0.16), transparent 65%);
+  }
+
+  [data-theme='light'] .page-backdrop {
+    background: radial-gradient(125% 90% at 50% -12%, #ffffff 0%, #f4f0ff 44%, #e7dfff 80%);
+  }
+
+  [data-theme='light'] .page-backdrop-violet {
+    background: radial-gradient(circle, rgba(130, 83, 255, 0.2), transparent 65%);
+  }
+
+  [data-theme='light'] .page-backdrop-aqua {
+    background: radial-gradient(circle, rgba(70, 190, 255, 0.24), transparent 65%);
+  }
+
+  [data-theme='light'] .grid-fade {
+    background-image:
+      linear-gradient(to right, rgba(20, 15, 44, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 15, 44, 0.07) 1px, transparent 1px);
+  }
+
+  [data-theme='light'] .grain {
+    opacity: 0.14;
+  }
+
+  .site-footer {
+    background: linear-gradient(100deg, #140c2e 0%, #120b2b 55%, #0e1430 100%);
+    box-shadow: 0 -1px 50px -18px rgba(99, 228, 255, 0.3);
+  }
+
+  [data-theme='light'] .site-footer {
+    background: linear-gradient(100deg, #f1ebff 0%, #ebe4ff 55%, #e0eeff 100%);
+    box-shadow: 0 -1px 46px -24px rgba(60, 70, 160, 0.35);
+  }
+
+  /* Project cards keep a dark veil over their artwork in both themes. */
+  .work-card {
+    --background: #05030c;
+    --foreground: #f1ecff;
+    --surface: #0d0720;
+    --aqua: #63e4ff;
+    --border: rgba(241, 236, 255, 0.12);
+  }
+
+  /* Hero wordmark: deepen the violet + ink the pearl lettering so day mode stays legible. */
+  [data-theme='light'] .lockup-violet-top {
+    stop-color: #7c4dff;
+  }
+
+  [data-theme='light'] .lockup-violet-mid {
+    stop-color: #6534f0;
+  }
+
+  [data-theme='light'] .lockup-violet-end {
+    stop-color: #4a1fc4;
+  }
+
+  [data-theme='light'] .lockup-pearl {
+    fill: #1a1038;
+  }
+
+  [data-theme='light'] .lockup-caps {
+    fill: #241a52;
+  }
+
+  [data-theme='light'] .lockup-year {
+    fill: #33236a;
+  }
+
+  /* Stacked display type re-tuned for a bright page. */
+  [data-theme='light'] .extrude {
+    filter: drop-shadow(0 0 34px rgba(44, 92, 200, 0.18));
+  }
+
+  [data-theme='light'] .extrude:hover {
+    filter: drop-shadow(0 0 46px rgba(44, 92, 200, 0.3));
+  }
+
+  [data-theme='light'] .extrude::before {
+    color: #0e3f97;
+    -webkit-text-fill-color: #0e3f97;
+    text-shadow:
+      0.012em 0.012em 0 #0d3c90,
+      0.024em 0.024em 0 #0c3989,
+      0.036em 0.036em 0 #0b3682,
+      0.048em 0.048em 0 #0a337b,
+      0.06em 0.06em 0 #093074,
+      0.072em 0.072em 0 #082d6d,
+      0.084em 0.084em 0 #072a66,
+      0.096em 0.096em 0 #06275f,
+      0.108em 0.108em 0 #052458,
+      0.12em 0.12em 0 #042151,
+      0.132em 0.132em 0 #031e4a,
+      0.144em 0.144em 0 #021b43;
+  }
+
+  [data-theme='light'] .extrude-face {
+    background-image:
+      radial-gradient(
+        circle at calc(50% + var(--ex, 0) * 46%) calc(50% + var(--ey, 0) * 46%),
+        rgba(255, 255, 255, calc(var(--shine, 0) * 0.8)),
+        rgba(255, 255, 255, 0) 46%
+      ),
+      linear-gradient(180deg, #2468c9 0%, #1a4fae 22%, #163f96 46%, #3a2bb8 72%, #5b22c9 100%);
+  }
+
+  .bulb-halo {
+    transition:
+      opacity 0.5s ease,
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
 }
@@ -389,6 +596,22 @@
   .reveal,
   .reveal[data-reveal] {
     opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .lockup-stage {
+    transform: none;
+    will-change: auto;
+  }
+
+  .lockup-stage::before,
+  .lockup-stage::after {
+    display: none;
+  }
+
+  .extrude::before,
+  .extrude-face {
     transform: none;
     transition: none;
   }

@@ -1,7 +1,9 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { cookies } from 'next/headers'
 import { Anton, Cairo } from 'next/font/google'
 import { LanguageProvider } from '@/components/language-provider'
+import { ThemeProvider, type Theme } from '@/components/theme-provider'
 import { getDictionary } from '@/lib/i18n/dictionaries'
 import './globals.css'
 
@@ -51,20 +53,30 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: '#05030c',
-  colorScheme: 'dark',
+  colorScheme: 'dark light',
   width: 'device-width',
   initialScale: 1,
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const cookieStore = await cookies()
+  const theme: Theme = cookieStore.get('theme')?.value === 'light' ? 'light' : 'dark'
+
   return (
-    <html lang="en" dir="ltr" className={`${anton.variable} ${cairo.variable} bg-background`}>
+    <html
+      lang="en"
+      dir="ltr"
+      data-theme={theme}
+      className={`${anton.variable} ${cairo.variable} bg-background`}
+    >
       <body className="font-sans antialiased">
-        <LanguageProvider>{children}</LanguageProvider>
+        <ThemeProvider initialTheme={theme}>
+          <LanguageProvider>{children}</LanguageProvider>
+        </ThemeProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
