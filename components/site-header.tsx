@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useI18n } from '@/components/language-provider'
-import { ThemeToggle } from '@/components/theme-toggle'
+import { HangingLamp } from '@/components/hanging-lamp'
 
 const navItems = [
   { id: 'top', href: '#top', key: 'home' },
@@ -129,7 +129,7 @@ export function SiteHeader() {
                   className={cn(
                     'rounded-full px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] transition-all duration-300',
                     isActive
-                      ? 'bg-aqua text-background shadow-[0_0_28px_-6px_rgba(99,228,255,0.85)]'
+                      ? 'bg-aqua text-background shadow-[0_0_28px_-6px_var(--accent-glow)]'
                       : 'text-muted-foreground hover:bg-foreground/5 hover:text-foreground',
                   )}
                 >
@@ -140,11 +140,11 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <ThemeToggle />
+            <HangingLamp />
             <a
               href="#contact"
               onClick={() => setMenuOpen(false)}
-              className="hidden h-12 items-center rounded-full bg-aqua px-5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-background shadow-[0_0_30px_-8px_rgba(99,228,255,0.9)] transition-colors hover:bg-foreground md:inline-flex"
+              className="hidden h-12 items-center rounded-full bg-aqua px-5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-background shadow-[0_0_30px_-8px_var(--accent-glow)] transition-colors hover:bg-foreground md:inline-flex"
             >
               {dict.header.hire}
             </a>

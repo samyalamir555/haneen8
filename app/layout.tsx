@@ -51,11 +51,16 @@ export const metadata: Metadata = {
   },
 }
 
-export const viewport: Viewport = {
-  themeColor: '#05030c',
-  colorScheme: 'dark light',
-  width: 'device-width',
-  initialScale: 1,
+export async function generateViewport(): Promise<Viewport> {
+  const cookieStore = await cookies()
+  const lit = cookieStore.get('theme')?.value === 'light'
+
+  return {
+    themeColor: lit ? '#f4efff' : '#05030c',
+    colorScheme: 'dark light',
+    width: 'device-width',
+    initialScale: 1,
+  }
 }
 
 export default async function RootLayout({

@@ -8,6 +8,27 @@
   initial-value: 0;
 }
 
+/*
+ * Registered as <color> so that flipping the lamp eases the whole palette
+ * from the night indigo into the lamp-lit room instead of snapping.
+ */
+@property --background { syntax: '<color>'; inherits: true; initial-value: #05030c; }
+@property --foreground { syntax: '<color>'; inherits: true; initial-value: #f1ecff; }
+@property --surface { syntax: '<color>'; inherits: true; initial-value: #0d0720; }
+@property --surface-2 { syntax: '<color>'; inherits: true; initial-value: #150d2e; }
+@property --muted { syntax: '<color>'; inherits: true; initial-value: #150d2e; }
+@property --muted-foreground { syntax: '<color>'; inherits: true; initial-value: #a79ccb; }
+@property --border { syntax: '<color>'; inherits: true; initial-value: rgba(241, 236, 255, 0.12); }
+@property --aqua { syntax: '<color>'; inherits: true; initial-value: #63e4ff; }
+@property --ultra { syntax: '<color>'; inherits: true; initial-value: #8253ff; }
+@property --lamp { syntax: '<color>'; inherits: true; initial-value: #ffc24a; }
+@property --backdrop-top { syntax: '<color>'; inherits: true; initial-value: #2b156b; }
+@property --backdrop-mid { syntax: '<color>'; inherits: true; initial-value: #0e0724; }
+@property --backdrop-edge { syntax: '<color>'; inherits: true; initial-value: #05030c; }
+@property --orb-warm { syntax: '<color>'; inherits: true; initial-value: rgba(130, 83, 255, 0.34); }
+@property --orb-cool { syntax: '<color>'; inherits: true; initial-value: rgba(99, 228, 255, 0.16); }
+@property --accent-glow { syntax: '<color>'; inherits: true; initial-value: rgba(99, 228, 255, 0.55); }
+
 @theme inline {
   --font-sans: var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-anton), var(--font-cairo), sans-serif;
@@ -57,22 +78,39 @@
   --aqua: #63e4ff;
   --ultra: #8253ff;
   --lamp: #ffc24a;
+  --backdrop-top: #2b156b;
+  --backdrop-mid: #0e0724;
+  --backdrop-edge: #05030c;
+  --orb-warm: rgba(130, 83, 255, 0.34);
+  --orb-cool: rgba(99, 228, 255, 0.16);
+  --accent-glow: rgba(99, 228, 255, 0.55);
   --radius: 1rem;
+  transition-property: --background, --foreground, --surface, --surface-2, --muted,
+    --muted-foreground, --border, --aqua, --ultra, --lamp, --backdrop-top, --backdrop-mid,
+    --backdrop-edge, --orb-warm, --orb-cool, --accent-glow;
+  transition-duration: 0.9s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Day mode: paper-lilac backdrop, ink type, deepened brand accents for contrast. */
+/* Lamp on: the room lifts into pale lavender light with the same indigo ink. */
 :root[data-theme='light'] {
   color-scheme: light;
-  --background: #f5f1ff;
-  --foreground: #140f2c;
-  --surface: #ffffff;
-  --surface-2: #ece5ff;
-  --muted: #ece5ff;
-  --muted-foreground: #5b5482;
-  --border: rgba(20, 15, 44, 0.12);
-  --aqua: #0a6f96;
-  --ultra: #5a2fd6;
-  --lamp: #d98a00;
+  --background: #f4efff;
+  --foreground: #170f33;
+  --surface: #fbf8ff;
+  --surface-2: #e7ddff;
+  --muted: #e7ddff;
+  --muted-foreground: #5b4a86;
+  --border: rgba(23, 15, 51, 0.14);
+  --aqua: #0a86ad;
+  --ultra: #6a37d9;
+  --lamp: #ffd47a;
+  --backdrop-top: #e9e0ff;
+  --backdrop-mid: #f6f2ff;
+  --backdrop-edge: #ded4ff;
+  --orb-warm: rgba(130, 83, 255, 0.22);
+  --orb-cool: rgba(99, 228, 255, 0.3);
+  --accent-glow: rgba(10, 134, 173, 0.38);
 }
 
 @layer base {
@@ -131,7 +169,7 @@
   }
 
   .extrude:hover {
-    filter: drop-shadow(0 0 58px rgba(99, 228, 255, 0.36));
+    filter: drop-shadow(0 0 58px rgba(99, 228, 255, 0.32));
   }
 
   .extrude::before {
@@ -142,8 +180,6 @@
     white-space: nowrap;
     color: #1f46b6;
     -webkit-text-fill-color: #1f46b6;
-    transform: translate(calc(var(--ex, 0) * -0.04em), calc(var(--ey, 0) * -0.04em));
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     text-shadow:
       0.012em 0.012em 0 #1e43ae,
       0.024em 0.024em 0 #1d40a6,
@@ -163,62 +199,9 @@
     position: relative;
     display: inline-block;
     color: transparent;
-    background-image:
-      radial-gradient(
-        circle at calc(50% + var(--ex, 0) * 46%) calc(50% + var(--ey, 0) * 46%),
-        rgba(255, 255, 255, calc(var(--shine, 0) * 0.85)),
-        rgba(255, 255, 255, 0) 46%
-      ),
-      linear-gradient(180deg, #f4feff 0%, #b4f1ff 22%, #66d8ff 46%, #7c86ff 72%, #a965ff 100%);
+    background-image: linear-gradient(180deg, #f4feff 0%, #b4f1ff 22%, #66d8ff 46%, #7c86ff 72%, #a965ff 100%);
     -webkit-background-clip: text;
     background-clip: text;
-    transform: translate(calc(var(--ex, 0) * 0.025em), calc(var(--ey, 0) * 0.025em));
-    transition:
-      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-      --shine 0.45s ease;
-  }
-
-  /* Hero lockup follows the pointer: 3D tilt on the stage, spotlight + glint overlays around the artwork. */
-  .lockup-stage {
-    --lk-px: 0;
-    --lk-py: 0;
-    --lk-gx: 50%;
-    --lk-gy: 50%;
-    --lk-glow: 0;
-    position: relative;
-    transform: perspective(1700px) rotateX(calc(var(--lk-py) * 4deg)) rotateY(calc(var(--lk-px) * -6deg));
-    will-change: transform;
-  }
-
-  .lockup-stage::before,
-  .lockup-stage::after {
-    content: '';
-    position: absolute;
-    pointer-events: none;
-    opacity: var(--lk-glow);
-  }
-
-  .lockup-stage::before {
-    inset: -14%;
-    z-index: 0;
-    background: radial-gradient(
-      circle closest-side at var(--lk-gx) var(--lk-gy),
-      rgba(99, 228, 255, 0.3),
-      rgba(130, 83, 255, 0.22) 45%,
-      transparent 100%
-    );
-    filter: blur(6px);
-  }
-
-  .lockup-stage::after {
-    inset: 0;
-    z-index: 20;
-    background: radial-gradient(
-      circle closest-side at var(--lk-gx) var(--lk-gy),
-      rgba(255, 255, 255, 0.34),
-      rgba(255, 255, 255, 0) 100%
-    );
-    mix-blend-mode: soft-light;
   }
 
   .text-outline {
@@ -314,38 +297,30 @@
 
   /* Page backdrop, footer and light-locked media cards carry their own palettes per theme. */
   .page-backdrop {
-    background: radial-gradient(125% 90% at 50% -12%, #2b156b 0%, #0e0724 44%, #05030c 80%);
-    transition: background-color 0.5s ease;
+    background: radial-gradient(
+      125% 90% at 50% -12%,
+      var(--backdrop-top) 0%,
+      var(--backdrop-mid) 44%,
+      var(--backdrop-edge) 80%
+    );
   }
 
-  .page-backdrop-violet {
-    background: radial-gradient(circle, rgba(130, 83, 255, 0.34), transparent 65%);
+  .page-backdrop-warm {
+    background: radial-gradient(circle, var(--orb-warm), transparent 65%);
   }
 
-  .page-backdrop-aqua {
-    background: radial-gradient(circle, rgba(99, 228, 255, 0.16), transparent 65%);
-  }
-
-  [data-theme='light'] .page-backdrop {
-    background: radial-gradient(125% 90% at 50% -12%, #ffffff 0%, #f4f0ff 44%, #e7dfff 80%);
-  }
-
-  [data-theme='light'] .page-backdrop-violet {
-    background: radial-gradient(circle, rgba(130, 83, 255, 0.2), transparent 65%);
-  }
-
-  [data-theme='light'] .page-backdrop-aqua {
-    background: radial-gradient(circle, rgba(70, 190, 255, 0.24), transparent 65%);
+  .page-backdrop-cool {
+    background: radial-gradient(circle, var(--orb-cool), transparent 65%);
   }
 
   [data-theme='light'] .grid-fade {
     background-image:
-      linear-gradient(to right, rgba(20, 15, 44, 0.07) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(20, 15, 44, 0.07) 1px, transparent 1px);
+      linear-gradient(to right, rgba(23, 15, 51, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(23, 15, 51, 0.07) 1px, transparent 1px);
   }
 
   [data-theme='light'] .grain {
-    opacity: 0.14;
+    opacity: 0.16;
   }
 
   .site-footer {
@@ -354,8 +329,8 @@
   }
 
   [data-theme='light'] .site-footer {
-    background: linear-gradient(100deg, #f1ebff 0%, #ebe4ff 55%, #e0eeff 100%);
-    box-shadow: 0 -1px 46px -24px rgba(60, 70, 160, 0.35);
+    background: linear-gradient(100deg, #e7deff 0%, #f0eaff 55%, #e3d9ff 100%);
+    box-shadow: 0 -1px 50px -20px rgba(130, 83, 255, 0.35);
   }
 
   /* Project cards keep a dark veil over their artwork in both themes. */
@@ -367,17 +342,49 @@
     --border: rgba(241, 236, 255, 0.12);
   }
 
-  /* Hero wordmark: deepen the violet + ink the pearl lettering so day mode stays legible. */
-  [data-theme='light'] .lockup-violet-top {
-    stop-color: #7c4dff;
+  /* Hero wordmark: a lit face over a dark violet extrusion, re-tinted for the lamp-lit room. */
+  .lockup-depth-1 {
+    fill: #3a1c86;
   }
 
-  [data-theme='light'] .lockup-violet-mid {
-    stop-color: #6534f0;
+  .lockup-depth-2 {
+    fill: #47229b;
   }
 
-  [data-theme='light'] .lockup-violet-end {
-    stop-color: #4a1fc4;
+  .lockup-depth-3 {
+    fill: #5429b0;
+  }
+
+  .lockup-depth-4 {
+    fill: #6131c5;
+  }
+
+  .lockup-pearl {
+    fill: #f5eeff;
+  }
+
+  .lockup-caps {
+    fill: #f5f0ff;
+  }
+
+  .lockup-year {
+    fill: #e8d9ff;
+  }
+
+  [data-theme='light'] .lockup-depth-1 {
+    fill: #2b1463;
+  }
+
+  [data-theme='light'] .lockup-depth-2 {
+    fill: #36197a;
+  }
+
+  [data-theme='light'] .lockup-depth-3 {
+    fill: #421f92;
+  }
+
+  [data-theme='light'] .lockup-depth-4 {
+    fill: #4d24a8;
   }
 
   [data-theme='light'] .lockup-pearl {
@@ -385,54 +392,192 @@
   }
 
   [data-theme='light'] .lockup-caps {
-    fill: #241a52;
+    fill: #2c1d55;
   }
 
   [data-theme='light'] .lockup-year {
-    fill: #33236a;
+    fill: #4a1fb0;
   }
 
-  /* Stacked display type re-tuned for a bright page. */
+  /* Stacked display type re-tuned for the lamp's light: lilac face, deep indigo body. */
   [data-theme='light'] .extrude {
-    filter: drop-shadow(0 0 34px rgba(44, 92, 200, 0.18));
+    filter: drop-shadow(0 0 34px rgba(130, 83, 255, 0.22));
   }
 
   [data-theme='light'] .extrude:hover {
-    filter: drop-shadow(0 0 46px rgba(44, 92, 200, 0.3));
+    filter: drop-shadow(0 0 46px rgba(130, 83, 255, 0.34));
   }
 
   [data-theme='light'] .extrude::before {
-    color: #0e3f97;
-    -webkit-text-fill-color: #0e3f97;
+    color: #3a1f8f;
+    -webkit-text-fill-color: #3a1f8f;
     text-shadow:
-      0.012em 0.012em 0 #0d3c90,
-      0.024em 0.024em 0 #0c3989,
-      0.036em 0.036em 0 #0b3682,
-      0.048em 0.048em 0 #0a337b,
-      0.06em 0.06em 0 #093074,
-      0.072em 0.072em 0 #082d6d,
-      0.084em 0.084em 0 #072a66,
-      0.096em 0.096em 0 #06275f,
-      0.108em 0.108em 0 #052458,
-      0.12em 0.12em 0 #042151,
-      0.132em 0.132em 0 #031e4a,
-      0.144em 0.144em 0 #021b43;
+      0.012em 0.012em 0 #371d88,
+      0.024em 0.024em 0 #341b81,
+      0.036em 0.036em 0 #31197a,
+      0.048em 0.048em 0 #2e1873,
+      0.06em 0.06em 0 #2b166c,
+      0.072em 0.072em 0 #281465,
+      0.084em 0.084em 0 #25125e,
+      0.096em 0.096em 0 #221057,
+      0.108em 0.108em 0 #1f0e50,
+      0.12em 0.12em 0 #1c0c49,
+      0.132em 0.132em 0 #190a42,
+      0.144em 0.144em 0 #16083b;
   }
 
   [data-theme='light'] .extrude-face {
-    background-image:
-      radial-gradient(
-        circle at calc(50% + var(--ex, 0) * 46%) calc(50% + var(--ey, 0) * 46%),
-        rgba(255, 255, 255, calc(var(--shine, 0) * 0.8)),
-        rgba(255, 255, 255, 0) 46%
-      ),
-      linear-gradient(180deg, #2468c9 0%, #1a4fae 22%, #163f96 46%, #3a2bb8 72%, #5b22c9 100%);
+    background-image: linear-gradient(180deg, #ffffff 0%, #dcd0ff 26%, #b9a3ff 52%, #916cf5 76%, #6a37d9 100%);
   }
 
-  .bulb-halo {
+  /* Pendant lamp hanging from the top of the page: braided cord, brass holder, glass bulb. */
+  .lamp-button {
+    display: block;
+    width: 100%;
+    cursor: pointer;
+    outline: none;
+    pointer-events: auto;
+  }
+
+  .lamp-button:focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 6px;
+    border-radius: 9999px;
+  }
+
+  .lamp-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .lamp-swing {
+    transform-origin: 120px 0;
+  }
+
+  .lamp-swing.is-swinging {
+    animation: lamp-swing 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .lamp-bloom,
+  .lamp-core,
+  .lamp-socket-light {
+    opacity: 0;
+    transition: opacity 0.55s ease;
+  }
+
+  .lamp-glass {
+    transition: opacity 0.55s ease;
+  }
+
+  .lamp-rim {
+    fill: none;
+    stroke: rgba(200, 226, 255, 0.34);
+    transition: stroke 0.5s ease;
+  }
+
+  .lamp-filament {
+    fill: none;
+    stroke: rgba(206, 224, 245, 0.45);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    transition:
+      stroke 0.4s ease,
+      filter 0.4s ease;
+  }
+
+  .lamp-button:hover .lamp-rim {
+    stroke: rgba(160, 226, 255, 0.75);
+  }
+
+  .lamp[data-lit='true'] .lamp-core,
+  .lamp[data-lit='true'] .lamp-bloom,
+  .lamp[data-lit='true'] .lamp-socket-light {
+    opacity: 1;
+  }
+
+  .lamp[data-lit='true'] .lamp-glass {
+    opacity: 0.3;
+  }
+
+  .lamp[data-lit='true'] .lamp-rim {
+    stroke: rgba(255, 226, 170, 0.75);
+  }
+
+  .lamp[data-lit='true'] .lamp-filament {
+    stroke: #fff8dd;
+    filter: drop-shadow(0 0 3px #fff3c4);
+  }
+
+  .lamp-halo {
+    position: absolute;
+    left: 50%;
+    top: 66%;
+    width: 210%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%) scale(0.35);
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle,
+      rgba(255, 214, 130, 0.55) 0%,
+      rgba(255, 178, 60, 0.26) 40%,
+      rgba(255, 178, 60, 0) 70%
+    );
+    filter: blur(2px);
+    opacity: 0;
     transition:
       opacity 0.5s ease,
-      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .lamp[data-lit='true'] .lamp-halo {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    animation: lamp-breathe 4.2s ease-in-out 0.7s infinite alternate;
+  }
+
+  .lamp-beam {
+    position: absolute;
+    left: 50%;
+    top: 70%;
+    width: 250%;
+    aspect-ratio: 0.95;
+    transform: translateX(-50%) scaleY(0.35);
+    transform-origin: 50% 0;
+    clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 226, 150, 0.42) 0%,
+      rgba(255, 196, 80, 0.16) 45%,
+      rgba(255, 196, 80, 0) 100%
+    );
+    filter: blur(7px);
+    opacity: 0;
+    transition:
+      opacity 0.55s ease,
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .lamp[data-lit='true'] .lamp-beam {
+    opacity: 1;
+    transform: translateX(-50%) scaleY(1);
+  }
+
+  .lamp-flash {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+    background: radial-gradient(
+      circle 40vmax at var(--lamp-x, 50%) var(--lamp-y, 10%),
+      rgba(255, 246, 214, 0.95) 0%,
+      rgba(255, 208, 110, 0.55) 26%,
+      rgba(255, 190, 80, 0) 62%
+    );
+    animation: lamp-flash 900ms ease-out forwards;
   }
 
 }
@@ -573,6 +718,50 @@
   }
 }
 
+@keyframes lamp-swing {
+  0% {
+    transform: rotate(0deg);
+  }
+  18% {
+    transform: rotate(9deg);
+  }
+  42% {
+    transform: rotate(-7deg);
+  }
+  64% {
+    transform: rotate(4deg);
+  }
+  82% {
+    transform: rotate(-2deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes lamp-breathe {
+  from {
+    scale: 1;
+    opacity: 0.92;
+  }
+  to {
+    scale: 1.08;
+    opacity: 1;
+  }
+}
+
+@keyframes lamp-flash {
+  0% {
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -600,20 +789,18 @@
     transition: none;
   }
 
-  .lockup-stage {
-    transform: none;
-    will-change: auto;
+  .lamp-swing.is-swinging,
+  .lamp[data-lit='true'] .lamp-halo {
+    animation: none !important;
   }
 
-  .lockup-stage::before,
-  .lockup-stage::after {
+  .lamp-flash {
     display: none;
   }
 
-  .extrude::before,
-  .extrude-face {
-    transform: none;
-    transition: none;
+  .lamp-halo,
+  .lamp-beam {
+    transition: opacity 0.2s linear;
   }
 
   .shape-reveal,

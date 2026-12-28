@@ -104,8 +104,8 @@ const en: Dictionary = {
   },
   header: {
     hire: 'Hire me',
-    toDay: 'Switch to day mode',
-    toNight: 'Switch to night mode',
+    toDay: 'Turn on the lamp',
+    toNight: 'Turn off the lamp',
   },
   hero: {
     sideLabel: 'CREATIVE PORTFOLIO — 2026',

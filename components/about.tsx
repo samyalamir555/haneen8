@@ -44,7 +44,7 @@ export function About() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-center lg:gap-16">
         <Reveal from="left" className="mx-auto w-full max-w-sm lg:mx-0">
           <figure>
-            <div className="relative overflow-hidden rounded-[2rem] border border-aqua/30 bg-aqua/10 shadow-[0_0_90px_-24px_rgba(99,228,255,0.55)]">
+            <div className="relative overflow-hidden rounded-[2rem] border border-aqua/30 bg-aqua/10 shadow-[0_0_90px_-24px_var(--accent-glow)]">
               <img
                 src="/images/portrait.jpg"
                 alt={copy.portraitAlt}

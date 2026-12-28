@@ -72,7 +72,7 @@ export function Toolkit() {
                   delay={(index % 3) * 130}
                   className="h-full"
                 >
-                  <article className="group flex h-full flex-col gap-6 rounded-2xl border border-border bg-surface/60 p-6 backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:border-aqua/40 hover:shadow-[0_24px_60px_-30px_rgba(99,228,255,0.5)]">
+                  <article className="group flex h-full flex-col gap-6 rounded-2xl border border-border bg-surface/60 p-6 backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:border-aqua/40 hover:shadow-[0_24px_60px_-30px_var(--accent-glow)]">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex items-center gap-2.5" aria-hidden="true">
                         {tool.apps.map((app) => (

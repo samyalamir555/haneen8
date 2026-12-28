@@ -12,7 +12,7 @@ type ThemeContextValue = {
 const ThemeContext = createContext<ThemeContextValue | null>(null)
 
 const THEME_COOKIE = 'theme'
-const THEME_COLOR: Record<Theme, string> = { dark: '#05030c', light: '#f5f1ff' }
+const THEME_COLOR: Record<Theme, string> = { dark: '#05030c', light: '#f4efff' }
 
 function applyTheme(next: Theme) {
   document.documentElement.dataset.theme = next

@@ -52,7 +52,7 @@ export function Contact() {
             <a
               href={CV_PATH}
               download
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-aqua px-8 py-4 text-xs font-extrabold uppercase tracking-[0.24em] text-background shadow-[0_18px_50px_-16px_rgba(99,228,255,0.7)] transition-colors hover:bg-foreground sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-aqua px-8 py-4 text-xs font-extrabold uppercase tracking-[0.24em] text-background shadow-[0_18px_50px_-16px_var(--accent-glow)] transition-colors hover:bg-foreground sm:w-auto"
             >
               <Download className="size-4" aria-hidden="true" />
               <span>{copy.downloadCv}</span>
@@ -61,7 +61,7 @@ export function Contact() {
               href={`https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-aqua px-8 py-4 text-xs font-extrabold uppercase tracking-[0.24em] text-background shadow-[0_18px_50px_-16px_rgba(99,228,255,0.7)] transition-colors hover:bg-foreground sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-aqua px-8 py-4 text-xs font-extrabold uppercase tracking-[0.24em] text-background shadow-[0_18px_50px_-16px_var(--accent-glow)] transition-colors hover:bg-foreground sm:w-auto"
             >
               <Mail className="size-4" aria-hidden="true" />
               <span>{copy.email}</span>
